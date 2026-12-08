@@ -195,6 +195,19 @@
   .lb{position:fixed; inset:0; background:rgba(28,24,16,.86); display:none; align-items:center; justify-content:center; z-index:50; padding:34px}
   .lb.open{display:flex}
   .lb img{max-width:92%; max-height:92%; border:7px solid var(--bg); border-radius:6px; box-shadow:0 20px 70px rgba(0,0,0,.6)}
+  /* ---------- Schedule grouping ---------- */
+  .grouprow{padding:0 18px 12px}
+  .grp{display:inline-flex; background:var(--surface); border:1px solid var(--line2); border-radius:999px; padding:3px}
+  .grp button{font-family:var(--grotesk); font-size:11.5px; font-weight:500; letter-spacing:.02em; color:var(--muted); background:none; border:0; padding:6px 14px; border-radius:999px; cursor:pointer; transition:.12s}
+  .grp button.on{background:var(--ink); color:#f4ecdd}
+  .grp button:not(.on):hover{color:var(--ink)}
+  .field input[type=date]{font-family:var(--grotesk); font-size:13px; color:var(--ink); background:var(--sunk); border:1px solid var(--line2); border-radius:10px; padding:9px 12px}
+  .field input[type=date]:focus{outline:none; border-color:var(--accent)}
+  .sect.over{color:var(--accent)}
+  .row .meta .due{color:var(--ink2)}
+  .row.odue .meta .due{color:var(--accent); font-weight:500}
+  .duehint{display:block; font-family:var(--grotesk); font-size:11px; color:var(--muted); margin-top:7px; font-style:italic}
+  body.ro .duehint{display:none}
   /* ---------- Mobile ---------- */
   @media(max-width:900px){
     main{flex-direction:column}
@@ -260,6 +273,7 @@
     <div class="listcard">
     <div class="count"><span class="n" id="countTxt">—</span><span class="v" id="viewTxt"></span><button class="listclose" id="listClose">Done ✕</button></div>
     <div class="search"><svg class="si" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="searchIn" placeholder="Search projects…" autocomplete="off"><button class="sx" id="searchClear" title="Clear">×</button></div>
+    <div class="grouprow"><div class="grp" id="grpToggle"><button data-g="area" class="on">By area</button><button data-g="schedule">By schedule</button></div></div>
     <div class="filters" id="filters"></div>
     <div class="list" id="list"></div>
     </div>
@@ -272,6 +286,7 @@
       <div class="ebody">
         <div class="field"><textarea class="titlein" id="fTitle" rows="1" placeholder="Project title"></textarea></div>
         <div class="r2"><div class="field"><label class="lbl">System</label><select id="fSystem"></select></div><div class="field" id="fViewWrap"><label class="lbl">View</label><select id="fView"></select></div></div>
+        <div class="field"><label class="lbl">Target date</label><input type="date" id="fDue"><span class="duehint" id="dueHint">Optional — when you're aiming to do it. Sets where it lands in the Upcoming view.</span></div>
         <div class="field"><label class="lbl">About</label>
           <textarea id="fNotes" placeholder="The standing description — what the project is, parts, references."></textarea></div>
 
@@ -363,7 +378,7 @@ const seed=[
    log:[{id:uid(),date:"2026-09-28",tag:"done",note:"Re-bedded all four with butyl. Boxes dry."}]},
 ];
 
-let state={pins:[]}, view="profile", selId=null, placing=false, hidden=new Set(), query="";
+let state={pins:[]}, view="profile", grp="area", selId=null, placing=false, hidden=new Set(), query="";
 let assetsCap=null, downloadsCap=null; // photos & export use the browser directly off-Claude
 
 async function loadState(){
@@ -377,10 +392,12 @@ const $=s=>document.querySelector(s);
 
 function buildTabs(){ $("#tabs").innerHTML=VIEWS.map(v=>`<button data-v="${v.key}" class="${v.key===view?'active':''}">${v.label}</button>`).join("");
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v; syncView();}); }
+function buildGroup(){ document.querySelectorAll("#grpToggle button").forEach(b=>{ b.classList.toggle("on",b.dataset.g===grp);
+  b.onclick=()=>{ grp=b.dataset.g; buildGroup(); renderList(); renderCounts(); }; }); }
 function buildFilters(){ $("#filters").innerHTML=STATUS.map(s=>{const on=!hidden.has(s.k); const st=on?`background:${s.color}30;border-color:transparent`:""; return `<div class="chip ${on?'':'off'}" data-k="${s.k}" style="${st}"><span class="d" style="background:${s.color}"></span>${s.label}</div>`;}).join("");
   document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k; hidden.has(k)?hidden.delete(k):hidden.add(k); buildFilters(); renderAll();}); }
 
-function syncView(){ const v=VIEWS.find(x=>x.key===view);
+function syncView(){ const v=VIEWS.find(x=>x.key===view)||VIEWS[0];
   $("#base").src=v.img; $("#caption").innerHTML=`<b>Caroline</b> — ${v.caption}`;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.v===view));
   renderAll(); }
@@ -395,29 +412,49 @@ function renderPins(){ const layer=$("#pinlayer"); layer.innerHTML="";
     el.onmouseleave=()=>{const r=$("#list").querySelector('.row[data-id="'+p.id+'"]'); if(r)r.classList.remove("hl");};
     layer.appendChild(el); }); }
 
+function rowHtml(p,opts){ opts=opts||{}; const st=curStatus(p);
+  const dateTxt = opts.due
+    ? (p.due ? `<span>·</span><span class="due">${opts.overdue?"was due ":"due "}${esc(fmtDate(p.due))}</span>` : `<span>·</span><span class="due">no date</span>`)
+    : (lastDate(p)?`<span>·</span><span>${esc(fmtDate(lastDate(p)))}</span>`:"");
+  return `<div class="row ${p.id===selId?'sel':''} ${opts.overdue?'odue':''}" data-id="${p.id}">
+    <span class="sw" style="background:${sc(st)}"></span>
+    <div class="main"><div class="t">${esc(p.title||"Untitled")}</div>
+    <div class="meta"><span class="sys">${esc(p.system)}</span><span>·</span><span>${sl(st)}</span>
+      ${dateTxt}
+      ${p.photos&&p.photos.length?`<span>·</span><span class="ph">▣ ${p.photos.length}</span>`:""}
+    </div></div></div>`; }
+function wireRows(list){
+  list.querySelectorAll(".row").forEach(c=>{ c.onclick=()=>{const p=state.pins.find(x=>x.id===c.dataset.id);
+    if(p.view!==view){view=p.view; syncView();} select(p.id);};
+    c.onmouseenter=()=>{const pe=$("#pinlayer").querySelector('[data-id="'+c.dataset.id+'"]'); if(pe)pe.classList.add("hl");};
+    c.onmouseleave=()=>{const pe=$("#pinlayer").querySelector('[data-id="'+c.dataset.id+'"]'); if(pe)pe.classList.remove("hl");}; });
+}
+const monthLabel=k=>{const a=k.split("-"); return new Date(+a[0],+a[1]-1,1).toLocaleDateString(undefined,{month:"long",year:"numeric"});};
 function renderList(){
-  const pins=state.pins.filter(p=>!hidden.has(curStatus(p)) && matchQ(p));
   const list=$("#list");
+  const pins=state.pins.filter(p=>!hidden.has(curStatus(p)) && matchQ(p));
+  if(grp==="schedule"){
+    const T=today(); const overdue=[], sched={}, unsched=[];
+    pins.forEach(p=>{ const d=p.due;
+      if(!d){ unsched.push(p); return; }
+      if(d<T && curStatus(p)!=="done"){ overdue.push(p); return; }
+      const k=d.slice(0,7); (sched[k]=sched[k]||[]).push(p); });
+    const byDue=(a,b)=>(a.due||"").localeCompare(b.due||"");
+    let html="";
+    if(overdue.length) html+=`<div class="sect lbl over">Overdue</div>`+overdue.sort(byDue).map(p=>rowHtml(p,{due:true,overdue:true})).join("");
+    Object.keys(sched).sort().forEach(k=>{ html+=`<div class="sect lbl">${monthLabel(k)}</div>`+sched[k].sort(byDue).map(p=>rowHtml(p,{due:true})).join(""); });
+    if(unsched.length) html+=`<div class="sect lbl">Unscheduled</div>`+unsched.sort((a,b)=>(lastDate(b)||"").localeCompare(lastDate(a)||"")).map(p=>rowHtml(p,{due:true})).join("");
+    list.innerHTML = html || `<div class="empty">${query?"No projects match your search.":"Nothing scheduled yet.<br>Open a project and set a <b>Target date</b> to put it here."}</div>`;
+    wireRows(list); return;
+  }
   if(!pins.length){ list.innerHTML=`<div class="empty">${query?"No projects match your search.":"No projects match these filters.<br>Hit <b>Add project</b> to drop a pin."}</div>`; return; }
   let html="";
   VIEWS.forEach(v=>{
     const g=pins.filter(p=>p.view===v.key).sort((a,b)=>(lastDate(b)||"").localeCompare(lastDate(a)||""));
     if(!g.length) return;
-    html+=`<div class="sect lbl">${v.label}</div>`;
-    html+=g.map(p=>{const st=curStatus(p);
-      return `<div class="row ${p.id===selId?'sel':''}" data-id="${p.id}">
-        <span class="sw" style="background:${sc(st)}"></span>
-        <div class="main"><div class="t">${esc(p.title||"Untitled")}</div>
-        <div class="meta"><span class="sys">${esc(p.system)}</span><span>·</span><span>${sl(st)}</span>
-          ${lastDate(p)?`<span>·</span><span>${esc(fmtDate(lastDate(p)))}</span>`:""}
-          ${p.photos&&p.photos.length?`<span>·</span><span class="ph">▣ ${p.photos.length}</span>`:""}
-        </div></div></div>`;}).join("");
+    html+=`<div class="sect lbl">${v.label}</div>`+g.map(p=>rowHtml(p)).join("");
   });
-  list.innerHTML=html;
-  list.querySelectorAll(".row").forEach(c=>{ c.onclick=()=>{const p=state.pins.find(x=>x.id===c.dataset.id);
-    if(p.view!==view){view=p.view; syncView();} select(p.id);};
-    c.onmouseenter=()=>{const pe=$("#pinlayer").querySelector('[data-id="'+c.dataset.id+'"]'); if(pe)pe.classList.add("hl");};
-    c.onmouseleave=()=>{const pe=$("#pinlayer").querySelector('[data-id="'+c.dataset.id+'"]'); if(pe)pe.classList.remove("hl");}; });
+  list.innerHTML=html; wireRows(list);
 }
 function renderCounts(){
   if(query){ const m=state.pins.filter(p=>!hidden.has(curStatus(p))&&matchQ(p)).length; $("#countTxt").textContent=`${m} match${m!==1?"es":""}`; }
@@ -456,7 +493,7 @@ const cur=()=>state.pins.find(x=>x.id===selId);
 function touch(){ const p=cur(); if(p){p.updated=Date.now(); save();} }
 
 function select(id,focus){ selId=id; const p=cur(); if(!p)return;
-  $("#fTitle").value=p.title; autis($("#fTitle")); $("#fNotes").value=p.notes; $("#fSystem").value=p.system; $("#fView").value=p.view;
+  $("#fTitle").value=p.title; autis($("#fTitle")); $("#fNotes").value=p.notes; $("#fSystem").value=p.system; $("#fView").value=p.view; $("#fDue").value=p.due||"";
   closeComposer(); resetDel(); renderStatusChip(); renderLog(); renderPhotos();
   $("#fUpdated").textContent="Updated "+new Date(p.updated).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
   $("#editor").classList.add("open"); renderAll();
@@ -471,6 +508,7 @@ $("#fTitle").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); e.target.bl
 $("#fNotes").oninput=e=>{const p=cur(); if(p){p.notes=e.target.value; touch();}};
 $("#fSystem").onchange=e=>{const p=cur(); if(p){p.system=e.target.value; touch(); renderList();}};
 $("#fView").onchange=e=>{const p=cur(); if(!p)return; p.view=e.target.value; touch(); view=p.view; syncView(); const pe=$("#pinlayer").querySelector(".pin.sel"); if(pe){pe.classList.add("pulse"); setTimeout(()=>pe.classList.remove("pulse"),520);} };
+$("#fDue").onchange=e=>{const p=cur(); if(p){p.due=e.target.value||""; touch(); renderList();}};
 $("#edClose").onclick=()=>{selId=null; closeEd(); renderAll();};
 let delArm=false, delTimer=null;
 function resetDel(){ delArm=false; if(delTimer){clearTimeout(delTimer); delTimer=null;} const b=$("#edDelete"); if(b){b.textContent="Delete"; b.classList.remove("armed");} }
@@ -545,7 +583,7 @@ $("#fileInput").onchange=e=>{const f=e.target.files[0]; if(!f)return; const r=ne
   r.readAsText(f); e.target.value="";};
 
 function applyMode(){ document.body.classList.toggle("ro", !canEdit);
-  $("#fTitle").readOnly=!canEdit; $("#fNotes").readOnly=!canEdit; $("#fSystem").disabled=!canEdit; $("#fView").disabled=!canEdit;
+  $("#fTitle").readOnly=!canEdit; $("#fNotes").readOnly=!canEdit; $("#fSystem").disabled=!canEdit; $("#fView").disabled=!canEdit; $("#fDue").disabled=!canEdit;
   $("#authBtn").style.display="inline-flex"; }
 async function refreshAuth(){
   const {data:{session}}=await sb.auth.getSession();
@@ -567,7 +605,7 @@ sb.channel("boat").on("postgres_changes",{event:"*",schema:"public",table:"boat_
     if(d && Array.isArray(d.pins) && JSON.stringify(d)!==JSON.stringify(state)){
       state=d; if(selId && !state.pins.find(p=>p.id===selId)){selId=null; closeEd();} renderAll(); if(selId)renderLog(); } }).subscribe();
 (async function boot(){
-  buildTabs(); buildFilters(); initEditor();
+  buildTabs(); buildGroup(); buildFilters(); initEditor();
   state=await loadState(); syncView();
   await refreshAuth();
 })();
