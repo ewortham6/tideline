@@ -3,7 +3,7 @@ layout: post
 title: "A new tiller cover, oh yay!"
 number: 1
 category: Canvas
-gloss: "The old one had holes, so it became the pattern."
+gloss: "The old one had holes."
 lede: "The old one had holes in it, so we took it apart and used it as the pattern."
 meta:
   - A few evenings
