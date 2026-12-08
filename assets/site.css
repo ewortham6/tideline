@@ -1,0 +1,200 @@
+/* Tideline. One stylesheet for the whole site. Sizes are in rem so the page follows the reader's text size. */
+:root {
+  --ground: #fffefa;
+  --ink: #24241e;
+  --quiet: #6b6a62;
+  --edge: rgba(36, 36, 30, 0.16);
+  --line: #289ca0;
+  --water: #e8f5ef;
+  --panel: #f1efe8;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --text: 40rem;      /* reading column */
+  --radius: 0.375rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--ground); color: var(--ink); font-family: var(--sans);
+}
+a { color: inherit; }
+img { max-width: 100%; }
+p, h1, h2, figcaption { text-wrap: pretty; }
+
+/* ---- Frame ---- */
+.wrap { width: 100%; max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; flex: 1 0 auto; display: flex; flex-direction: column; }
+@media (min-width: 761px) and (max-width: 1100px) { .wrap { padding-right: 6.5rem; } }   /* keep clear of the buoy */
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 2.5rem; }
+.mark { font-size: 1.1875rem; text-decoration: none; }
+.nav { display: flex; gap: 1.5rem; font-size: 0.9375rem; }
+.nav a { text-decoration: none; color: var(--quiet); }
+.nav a.on { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.foot {
+  margin-top: auto; padding: 4.5rem 0 3rem; border-top: 1px solid var(--edge);
+  display: flex; justify-content: space-between; font-size: 0.9375rem; color: var(--quiet);
+}
+main { padding-bottom: 4.5rem; }
+
+/* ---- Small parts ---- */
+.eyebrow { margin: 0; font-size: 0.78125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--quiet); }
+.gap { display: inline-block; width: 1.25em; }
+.pill {
+  display: inline-block; padding: 0.5625rem 1rem; border-radius: 999px; background: var(--panel);
+  font-size: 0.9375rem; line-height: 1.2; text-decoration: none; color: var(--ink);
+}
+a.pill:hover, .card:hover .pill { background: #e9e6dc; }
+/* The black pill is only for links that leave the log. */
+.pill-out { background: var(--ink); color: var(--ground); padding: 0.875rem 1.5rem; font-weight: 500; letter-spacing: 0.01em; }
+a.pill-out:hover { background: #000; }
+img.ph { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #efeee8; }
+.screen { background: var(--panel); padding: 2.25rem; border-radius: var(--radius); }
+.screen img.ph { border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(36,36,30,.08), 0 8px 24px rgba(36,36,30,.08); }
+.screen.narrow { display: flex; justify-content: center; padding: 3.5rem 2.25rem; }
+.screen.narrow img.ph { width: 21.25rem; }
+
+/* ---- Log index ---- */
+.thesis { margin: 6.5rem 0 0; max-width: 16em; font-size: 2.125rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+.list { margin-top: 5.5rem; }
+.card {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end;
+  padding: 3.5rem 0; border-top: 1px solid var(--edge); text-decoration: none;
+}
+.card:last-child { padding-bottom: 0; }
+.card .frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: #efeee8; }
+.card .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card .frame.screen { padding: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); }
+.card .frame.screen img { width: 86%; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 1px 2px rgba(36,36,30,.08), 0 8px 24px rgba(36,36,30,.08); }
+.card h2 { margin: 0.625rem 0 0.75rem; font-size: 1.875rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+.card .gloss { margin: 0 0 1.375rem; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.45; color: var(--quiet); }
+
+/* ---- Entry ---- */
+.hero { margin-top: 6.5rem; max-width: var(--text); }
+.hero h1 { margin: 0.875rem 0 1.25rem; font-size: 3.125rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.lede { margin: 0; font-family: var(--serif); font-size: 1.3125rem; line-height: 1.45; color: var(--quiet); }
+.metaline { margin: 1.375rem 0 0; font-size: 0.9375rem; color: var(--quiet); letter-spacing: 0.01em; }
+/* Two photo sizes: the lead and pairs run the full width; a single photo matches the text. */
+figure { margin: 4rem 0 0; }
+figure.lead { margin-top: 3.5rem; }
+figure.lead img.crop { aspect-ratio: 2 / 1; object-fit: cover; }
+figure.single { max-width: var(--text); }
+figcaption { max-width: var(--text); margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
+.body { margin-top: 4rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.6; }
+.body > * { max-width: var(--text); }
+.body > figure.wide { max-width: none; }
+.body > p { margin: 0; }
+.body > p + p { margin-top: 1.1em; }
+.body > figure { margin: 4rem 0; font-family: var(--sans); }
+.body > :last-child { margin-bottom: 0; }
+.body > h2 { margin: 3rem 0 1rem; font-family: var(--sans); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+.body > ul, .body > ol { margin: 1.1em 0; padding-left: 1.25em; }
+.body a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.divider { display: block; margin: 4.5rem 0 0; }
+.lesson { max-width: 35rem; margin: 1.5rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.4; }
+.specs { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.625rem 1.5rem; max-width: var(--text); margin: 3.5rem 0 0; font-size: 0.9375rem; line-height: 1.5; }
+.specs dt { padding-top: 3px; font-size: 0.78125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--quiet); }
+.specs dd { margin: 0; }
+.specs a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cta { margin-top: 1.75rem; }
+.cta-note { margin: 0.625rem 0 0 0.25rem; font-size: 0.8125rem; color: var(--quiet); }
+.back { margin: 4.5rem 0 0; }
+
+/* ---- About ---- */
+.about-photo { margin-top: 6.5rem; }
+.about-photo img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; }
+.poem { max-width: var(--text); margin-top: 4.5rem; font-family: var(--serif); font-size: 1.625rem; line-height: 1.45; }
+.poem p { margin: 0; }
+.poem p + p { margin-top: 1.2em; }
+.poem em { color: var(--quiet); }
+.poem .sig { margin-top: 2.4em; font-family: var(--sans); font-size: 0.9375rem; color: var(--quiet); }
+
+/* ---- The tide ----
+   A buoy (drawn by hand) rides the right edge: top of the band is high water, bottom is low.
+   Its waterline is one line; hover (or tap) and that same line draws out across the page. */
+.buoy {
+  position: fixed; right: calc(1.5rem - 10px); top: 50vh; width: 70px; height: 116px;
+  padding: 0; border: 0; background: none; cursor: pointer; z-index: 6;
+  transition: top 60s linear;
+}
+.buoy:focus-visible { outline: 1px dotted var(--ink); outline-offset: -2px; }
+.buoy img {
+  position: absolute; left: 10px; top: 10px; width: 50px; height: 100px; max-width: none;
+  transform-origin: 50% 94%; animation: bob 4s ease-in-out infinite;
+}
+@keyframes bob { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.tideline {
+  position: fixed; left: 0; right: 0; top: 50vh; height: 7.35px; z-index: 7; pointer-events: none;
+  clip-path: inset(-4px 0 -4px calc(100% - 7rem));
+  transition: top 60s linear, clip-path 0.9s cubic-bezier(.2, .7, .2, 1);
+}
+.takeover {
+  position: fixed; inset: 0; z-index: 5; background: var(--ground);
+  opacity: 0; pointer-events: none; transition: opacity 0.45s ease;
+  font-size: 0.875rem; color: var(--quiet);
+}
+.takeover p { position: absolute; margin: 0; }
+.t-left { left: 1.5rem; }
+.t-right { right: 7rem; }
+@media (min-width: 901px) { .t-left { left: 3rem; } }
+.t-edge { position: absolute; left: 0; right: 0; height: 1px; background: rgba(36, 36, 30, 0.2); }
+.t-water {
+  position: absolute; left: 0; right: 0; bottom: 0; top: 50vh;
+  background: linear-gradient(var(--water), var(--water)) 0 6.35px / 100% calc(100% - 6.35px) no-repeat;
+  transition: top 60s linear;
+}
+.t-now { transition: top 60s linear; }
+.wave-svg { position: absolute; left: 0; top: 0; width: 100%; height: 7.35px; overflow: visible; display: block; }
+.tick {
+  position: fixed; right: 0.5rem; z-index: 4; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 4px; font-size: 0.6875rem; color: var(--quiet);
+}
+.tick::after { content: ""; width: 10px; height: 1px; background: rgba(36, 36, 30, 0.2); }
+.tick[hidden] { display: none; }
+.tide-open .takeover { opacity: 1; }
+.tide-open .tideline { clip-path: inset(-6px 0 -6px 0); }
+.placing .buoy, .placing .tideline, .placing .t-water, .placing .t-now { transition: none; }
+.harbor { display: none; }
+
+/* ---- Phones ---- */
+@media (max-width: 760px) {
+  .wrap { padding: 0 1.25rem; }
+  .nav { gap: 1rem; font-size: 0.875rem; }
+  .thesis { margin-top: 4.5rem; font-size: 1.75rem; }
+  .list { margin-top: 4rem; }
+  .card { grid-template-columns: 1fr; gap: 1.125rem; padding: 2.25rem 0; }
+  .card h2 { font-size: 1.5rem; }
+  .hero { margin-top: 4.5rem; }
+  .hero h1 { font-size: 2.25rem; }
+  .lede { font-size: 1.1875rem; }
+  figure, .body > figure { margin-top: 2.5rem; }
+  .body > figure { margin-bottom: 2.5rem; }
+  figure.lead { margin-top: 2.5rem; }
+  figure.lead img.crop { aspect-ratio: 3 / 2; }
+  .pair { grid-template-columns: 1fr; }
+  .screen { padding: 1rem; }
+  .screen.narrow { padding: 1.5rem 1rem; }
+  .screen.narrow img.ph { width: 100%; max-width: 21.25rem; }
+  .body { margin-top: 2.5rem; font-size: 1.125rem; }
+  .lesson { font-size: 1.3125rem; }
+  .specs { grid-template-columns: 1fr; gap: 0.25rem; }
+  .specs dd { margin-bottom: 0.75rem; }
+  .about-photo { margin-top: 4.5rem; }
+  .about-photo img { aspect-ratio: 4 / 3; }
+  .poem { margin-top: 3rem; font-size: 1.3125rem; }
+  .foot { padding: 3rem 0 1.75rem; }
+
+  /* The buoy leaves the edge and floats in a strip of water at the foot of the page. */
+  .buoy, .tick, .tideline { display: none; }
+  .tide-open .buoy, .tide-open .tideline { display: block; }
+  .tide-open .takeover { pointer-events: auto; }
+  .harbor { display: block; position: relative; width: 100%; height: 8.125rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+  .harbor .h-water { position: absolute; left: 0; right: 0; top: 96px; bottom: 0; background: var(--water); }
+  .harbor .h-buoy { position: absolute; right: 20px; top: 2px; width: 50px; height: 94px; overflow: hidden; }
+  .harbor .h-buoy img { display: block; width: 50px; height: 100px; max-width: none; }
+  .harbor .wave-svg { top: 92.1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buoy, .tideline, .t-water, .t-now, .takeover { transition: none; }
+  .buoy img { animation: none; }
+}

@@ -1,0 +1,18 @@
+<!-- The tide: on wide screens a buoy rides the right edge; on phones it floats in a strip of water at the foot of the page. -->
+<button class="harbor" id="harbor" aria-label="Show the tide at Alameda"><span class="h-water"></span><span class="h-buoy"><img src="/assets/buoy.png" alt=""></span><svg class="wave-svg" aria-hidden="true"><g id="harbor-g"></g></svg></button>
+
+<div class="takeover" id="takeover" aria-live="polite">
+  <p class="t-left" style="top: 2.5rem" id="t-date"></p>
+  <div class="t-edge" style="top: var(--bt, 14vh)"></div>
+  <p class="t-left" style="top: calc(var(--bt, 14vh) - 1.6rem)">High</p>
+  <p class="t-right" style="top: calc(var(--bt, 14vh) - 1.6rem)" id="t-high"></p>
+  <div class="t-water" id="t-water"><svg class="wave-svg" aria-hidden="true"><g id="edge-g"></g></svg></div>
+  <p class="t-right t-now" id="t-now"></p>
+  <div class="t-edge" style="top: var(--bb, 86vh)"></div>
+  <p class="t-left" style="top: calc(var(--bb, 86vh) + 0.5rem)">Low</p>
+  <p class="t-right" style="top: calc(var(--bb, 86vh) + 0.5rem)" id="t-low"></p>
+</div>
+<div class="tick" id="tick-h" hidden aria-hidden="true" style="top: var(--bt, 14vh)">H</div>
+<div class="tick" id="tick-l" hidden aria-hidden="true" style="top: var(--bb, 86vh)">L</div>
+<div class="tideline" id="tideline" hidden aria-hidden="true"><svg class="wave-svg" aria-hidden="true"><g id="line-g"></g></svg></div>
+<button class="buoy" id="buoy" hidden aria-label="Tide at Alameda" aria-expanded="false" aria-controls="takeover"><img alt="" src="/assets/buoy.png"></button>

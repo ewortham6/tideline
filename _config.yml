@@ -1,0 +1,8 @@
+title: Tideline
+description: "Fixing, making, and sailing. Mostly aboard Caroline."
+url: "https://tideline.world"
+permalink: /log/:title/
+timezone: America/Los_Angeles
+markdown: kramdown
+exclude:
+  - README.md

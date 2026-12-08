@@ -1,0 +1,33 @@
+---
+layout: default
+nav: log
+---
+<article class="entry">
+  <div class="hero">
+    <p class="eyebrow">No. {{ page.number | prepend: "00" | slice: -3, 3 }}<span class="gap"></span>{{ page.category }}<span class="gap"></span>{{ page.date | date: "%B %Y" }}</p>
+    <h1>{{ page.title | smartify }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede | smartify }}</p>{% endif %}
+  </div>
+  {% if page.meta %}<p class="metaline">{% for m in page.meta %}{% unless forloop.first %}<span class="gap"></span>{% endunless %}{{ m }}{% endfor %}</p>{% endif %}
+  {% if page.lead %}
+  <figure class="lead">
+    {% if page.lead_screen %}<div class="screen"><img class="ph" src="/images/{{ page.slug }}/{{ page.lead }}" alt="{{ page.lead_alt | escape }}"></div>
+    {% else %}<img class="ph crop" src="/images/{{ page.slug }}/{{ page.lead }}" alt="{{ page.lead_alt | escape }}" style="object-position: {{ page.lead_position | default: 'center' }}">{% endif %}
+    {% if page.lead_caption %}<figcaption>{{ page.lead_caption | smartify }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="body">
+{{ content }}
+  </div>
+  {% if page.lesson %}
+  <svg class="divider" width="126" height="8" viewBox="0 0 126 8" aria-hidden="true"><use href="#wave-line" transform="translate(-126.3 0) scale(0.15)"/><use href="#wave-line" transform="translate(-378.6 0) scale(0.15)"/></svg>
+  <p class="lesson">{{ page.lesson | smartify }}</p>
+  {% endif %}
+  {% if page.details %}
+  <dl class="specs">{% for d in page.details %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endfor %}</dl>
+  {% endif %}
+  {% if page.link %}
+  <div class="cta"><a class="pill pill-out" href="{{ page.link.url }}">{{ page.link.label }} <span aria-hidden="true">↗</span></a>{% if page.link.note %}<p class="cta-note">{{ page.link.note }}</p>{% endif %}</div>
+  {% endif %}
+  <p class="back"><a class="pill" href="/">← Back to the log</a></p>
+</article>
