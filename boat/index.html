@@ -53,6 +53,8 @@
   .pinlayer.placing{cursor:crosshair}
   .caption{margin-top:18px; font-style:italic; color:var(--ink2); font-size:15px}
   .caption b{font-style:normal; font-weight:600}
+  .credit{margin-top:6px; font-size:12px; color:var(--ink2); opacity:.8}
+  .credit a{color:inherit; text-underline-offset:2px}
   .hint{position:absolute; left:50%; bottom:26px; transform:translateX(-50%); background:var(--accent); color:#fbf1ea;
     font-family:var(--grotesk); font-size:12.5px; padding:8px 18px; border-radius:999px; opacity:0; transition:.2s; pointer-events:none}
   .hint.show{opacity:1}
@@ -264,6 +266,7 @@
           <div class="pinlayer" id="pinlayer"></div>
         </div>
         <div class="caption" id="caption"></div>
+        <div class="credit">Drawings: <a href="https://capegeorgecutters.com/_boat-designs/bristol-channel-cutter-28/" target="_blank" rel="noopener">Cape George Marine Works</a></div>
       </div>
     </div>
     <div class="hint" id="hint">Click the drawing to place the pin</div>
