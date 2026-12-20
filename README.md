@@ -14,17 +14,16 @@ The site at tideline.world. GitHub Pages builds it with Jekyll every time someth
 ---
 layout: post
 title: "Thanksgiving at Clipper Cove"
-number: 3                      # shows as No. 003
 category: Sailing              # Canvas, Tools, Sailing, Rigging...
 gloss: "One line for the log index."
 lede: "The grey sentence under the title."
-meta:                          # the small line under the lede (optional)
+meta:                          # extra words after the date under the lede (optional)
   - Two nights
 lead: anchor.jpg               # the wide opening photo
 lead_alt: "What the photo shows, for people who can't see it"
 lead_caption: "Optional caption."
 lead_position: "center 40%"    # optional: where the wide crop sits
-lesson: "The italic line after the small wave (optional)."
+lesson: "An italic line after the small wave (optional; the first posts don't use it)."
 details:                       # the list at the end (optional)
   - label: Materials
     value: "Canvas, thread"

@@ -8,7 +8,6 @@ nav: log
   <a class="card" href="{{ post.url }}">
     <div class="frame{% if post.card_screen %} screen{% endif %}"><img src="/images/{{ post.slug }}/{{ post.card | default: post.lead }}" alt="{{ post.card_alt | default: post.lead_alt | escape }}"{% if post.card_position %} style="object-position: {{ post.card_position }}"{% endif %}></div>
     <div>
-      <p class="eyebrow">No. {{ post.number | prepend: "00" | slice: -3, 3 }}<span class="gap"></span>{{ post.category }}<span class="gap"></span>{{ post.date | date: "%B %Y" }}</p>
       <h2>{{ post.title | smartify }}</h2>
       {% if post.gloss %}<p class="gloss">{{ post.gloss | smartify }}</p>{% endif %}
       <span class="pill">Read the entry</span>

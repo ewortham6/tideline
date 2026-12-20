@@ -1,19 +1,14 @@
 ---
 layout: post
 title: "A new tiller cover, oh yay!"
-number: 1
 category: Canvas
 gloss: "The old one had holes."
 lede: "The old one had holes in it, so we took it apart and used it as the pattern."
-meta:
-  - A few evenings
-  - Sailrite Ultrafeed
 lead: unpicking.jpg
 lead_alt: "Sammy unpicking the seams of the old cover"
 lead_caption: "Unpicking the old cover ... what a joy!"
 lead_position: "center 42%"
 card_position: "center 40%"
-lesson: "We learned that next time we are going to number every piece before the last seam comes out of the old one."
 details:
   - label: Materials
     value: "New canvas, polyester thread, basting tape"

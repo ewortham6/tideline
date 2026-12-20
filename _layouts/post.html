@@ -4,11 +4,10 @@ nav: log
 ---
 <article class="entry">
   <div class="hero">
-    <p class="eyebrow">No. {{ page.number | prepend: "00" | slice: -3, 3 }}<span class="gap"></span>{{ page.category }}<span class="gap"></span>{{ page.date | date: "%B %Y" }}</p>
     <h1>{{ page.title | smartify }}</h1>
     {% if page.lede %}<p class="lede">{{ page.lede | smartify }}</p>{% endif %}
   </div>
-  {% if page.meta %}<p class="metaline">{% for m in page.meta %}{% unless forloop.first %}<span class="gap"></span>{% endunless %}{{ m }}{% endfor %}</p>{% endif %}
+  <p class="metaline">{{ page.date | date: "%B %Y" }}{% for m in page.meta %}<span class="gap"></span>{{ m }}{% endfor %}</p>
   {% if page.lead %}
   <figure class="lead">
     {% if page.lead_screen %}<div class="screen"><img class="ph" src="/images/{{ page.slug }}/{{ page.lead }}" alt="{{ page.lead_alt | escape }}"></div>

@@ -1,13 +1,15 @@
-/* Tideline. One stylesheet for the whole site. Sizes are in rem so the page follows the reader's text size. */
+/* Tideline. One stylesheet for the whole site. Sizes are in rem so the page follows the reader's text size.
+   Type: Instrument Serif for the wordmark and titles, Inter Tight for everything small, Source Serif 4 for reading. */
 :root {
-  --ground: #fffefa;
+  --ground: #ffffff;
   --ink: #24241e;
   --quiet: #6b6a62;
   --edge: rgba(36, 36, 30, 0.16);
   --line: #289ca0;
   --water: #e8f5ef;
-  --panel: #f1efe8;
-  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --panel: #f3f2ee;
+  --sans: 'Figtree', system-ui, sans-serif;
+  --display: 'Figtree', system-ui, sans-serif;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --text: 40rem;      /* reading column */
   --radius: 0.375rem;
@@ -26,7 +28,7 @@ p, h1, h2, figcaption { text-wrap: pretty; }
 .wrap { width: 100%; max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; flex: 1 0 auto; display: flex; flex-direction: column; }
 @media (min-width: 761px) and (max-width: 1100px) { .wrap { padding-right: 6.5rem; } }   /* keep clear of the buoy */
 .top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 2.5rem; }
-.mark { font-size: 1.1875rem; text-decoration: none; }
+.mark { font-family: var(--display); font-size: 1.25rem; font-weight: 500; text-decoration: none; }
 .nav { display: flex; gap: 1.5rem; font-size: 0.9375rem; }
 .nav a { text-decoration: none; color: var(--quiet); }
 .nav a.on { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -47,30 +49,30 @@ a.pill:hover, .card:hover .pill { background: #e9e6dc; }
 /* The black pill is only for links that leave the log. */
 .pill-out { background: var(--ink); color: var(--ground); padding: 0.875rem 1.5rem; font-weight: 500; letter-spacing: 0.01em; }
 a.pill-out:hover { background: #000; }
-img.ph { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #efeee8; }
+img.ph { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #f3f2ee; }
 .screen { background: var(--panel); padding: 2.25rem; border-radius: var(--radius); }
 .screen img.ph { border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(36,36,30,.08), 0 8px 24px rgba(36,36,30,.08); }
 .screen.narrow { display: flex; justify-content: center; padding: 3.5rem 2.25rem; }
 .screen.narrow img.ph { width: 21.25rem; }
 
 /* ---- Log index ---- */
-.thesis { margin: 6.5rem 0 0; max-width: 16em; font-size: 2.125rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+.thesis { margin: 6.5rem 0 0; max-width: 15em; font-family: var(--display); font-size: 2.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.12; }
 .list { margin-top: 5.5rem; }
 .card {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: end;
   padding: 3.5rem 0; border-top: 1px solid var(--edge); text-decoration: none;
 }
 .card:last-child { padding-bottom: 0; }
-.card .frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: #efeee8; }
+.card .frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: #f3f2ee; }
 .card .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card .frame.screen { padding: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); }
 .card .frame.screen img { width: 86%; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 1px 2px rgba(36,36,30,.08), 0 8px 24px rgba(36,36,30,.08); }
-.card h2 { margin: 0.625rem 0 0.75rem; font-size: 1.875rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+.card h2 { margin: 0 0 0.625rem; font-family: var(--display); font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
 .card .gloss { margin: 0 0 1.375rem; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.45; color: var(--quiet); }
 
 /* ---- Entry ---- */
 .hero { margin-top: 6.5rem; max-width: var(--text); }
-.hero h1 { margin: 0.875rem 0 1.25rem; font-size: 3.125rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.hero h1 { margin: 0 0 1.25rem; font-family: var(--display); font-size: 3.25rem; font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
 .lede { margin: 0; font-family: var(--serif); font-size: 1.3125rem; line-height: 1.45; color: var(--quiet); }
 .metaline { margin: 1.375rem 0 0; font-size: 0.9375rem; color: var(--quiet); letter-spacing: 0.01em; }
 /* Two photo sizes: the lead and pairs run the full width; a single photo matches the text. */
@@ -87,7 +89,7 @@ figcaption { max-width: var(--text); margin-top: 0.75rem; font-size: 0.9375rem; 
 .body > p + p { margin-top: 1.1em; }
 .body > figure { margin: 4rem 0; font-family: var(--sans); }
 .body > :last-child { margin-bottom: 0; }
-.body > h2 { margin: 3rem 0 1rem; font-family: var(--sans); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+.body > h2 { margin: 3rem 0 1rem; font-family: var(--display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
 .body > ul, .body > ol { margin: 1.1em 0; padding-left: 1.25em; }
 .body a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .divider { display: block; margin: 4.5rem 0 0; }
@@ -106,7 +108,7 @@ figcaption { max-width: var(--text); margin-top: 0.75rem; font-size: 0.9375rem; 
 .poem { max-width: var(--text); margin-top: 4.5rem; font-family: var(--serif); font-size: 1.625rem; line-height: 1.45; }
 .poem p { margin: 0; }
 .poem p + p { margin-top: 1.2em; }
-.poem em { color: var(--quiet); }
+.poem em { color: inherit; }
 .poem .sig { margin-top: 2.4em; font-family: var(--sans); font-size: 0.9375rem; color: var(--quiet); }
 
 /* ---- The tide ----
@@ -160,12 +162,12 @@ figcaption { max-width: var(--text); margin-top: 0.75rem; font-size: 0.9375rem; 
 @media (max-width: 760px) {
   .wrap { padding: 0 1.25rem; }
   .nav { gap: 1rem; font-size: 0.875rem; }
-  .thesis { margin-top: 4.5rem; font-size: 1.75rem; }
+  .thesis { margin-top: 4.5rem; font-size: 1.875rem; }
   .list { margin-top: 4rem; }
   .card { grid-template-columns: 1fr; gap: 1.125rem; padding: 2.25rem 0; }
-  .card h2 { font-size: 1.5rem; }
+  .card h2 { font-size: 1.625rem; }
   .hero { margin-top: 4.5rem; }
-  .hero h1 { font-size: 2.25rem; }
+  .hero h1 { font-size: 2.375rem; }
   .lede { font-size: 1.1875rem; }
   figure, .body > figure { margin-top: 2.5rem; }
   .body > figure { margin-bottom: 2.5rem; }
