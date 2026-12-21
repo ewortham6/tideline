@@ -2,10 +2,14 @@
 layout: default
 nav: log
 ---
-<h1 class="thesis">Fixing, making, and sailing. Mostly aboard Caroline.</h1>
-<div class="list">
+<h1 class="thesis">Fixing, making, and sailing aboard Caroline.</h1>
+<div class="filters" role="group" aria-label="Filter the log">
+  <button class="f" type="button" aria-pressed="true" data-k="all">All</button><button class="f" type="button" aria-pressed="false" data-k="fixing">Fixing</button><button class="f" type="button" aria-pressed="false" data-k="making">Making</button><button class="f" type="button" aria-pressed="false" data-k="sailing">Sailing</button>
+</div>
+<script src="/assets/filter.js" defer></script>
+<div class="list" id="list">
 {% for post in site.posts %}
-  <a class="card" href="{{ post.url }}">
+  <a class="card" href="{{ post.url }}" data-k="{{ post.kind }}">
     <div class="frame{% if post.card_screen %} screen{% endif %}"><img src="/images/{{ post.slug }}/{{ post.card | default: post.lead }}" alt="{{ post.card_alt | default: post.lead_alt | escape }}"{% if post.card_position %} style="object-position: {{ post.card_position }}"{% endif %}></div>
     <div>
       <h2>{{ post.title | smartify }}</h2>
@@ -15,3 +19,4 @@ nav: log
   </a>
 {% endfor %}
 </div>
+<script src="/assets/filter.js" defer></script>

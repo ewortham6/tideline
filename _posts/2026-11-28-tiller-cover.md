@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "A new tiller cover, oh yay!"
-category: Canvas
+kind: making
 gloss: "The old one had holes."
 lede: "The old one had holes in it, so we took it apart and used it as the pattern."
 lead: unpicking.jpg

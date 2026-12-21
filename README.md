@@ -14,7 +14,7 @@ The site at tideline.world. GitHub Pages builds it with Jekyll every time someth
 ---
 layout: post
 title: "Thanksgiving at Clipper Cove"
-category: Sailing              # Canvas, Tools, Sailing, Rigging...
+kind: sailing                  # fixing, making or sailing; this is what the filter pills use
 gloss: "One line for the log index."
 lede: "The grey sentence under the title."
 meta:                          # extra words after the date under the lede (optional)
