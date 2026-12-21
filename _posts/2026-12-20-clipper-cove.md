@@ -25,6 +25,6 @@ What this trip really did was remind us that we need to figure out our photo sty
 
 We both love photography and will probably settle on a style and a way of grading color, but there's something fun about the film-ish photos from a shitty little camera. Often it's the one with the best shots, because it's the one we're willing to bring along, say, onto the kayak to get wet.
 
-{% include pair.html a="mast.jpg" a_alt="Looking up the mast at dusk, the sky going orange behind the rigging" b="kayak.jpg" b_alt="A hand on Caroline's rail from the kayak, pink clouds and the Bay Bridge behind" caption="CampSnap. The willing-to-get-wet one." %}
+{% include pair.html a="mast.jpg" a_alt="Looking up the mast at dusk, the sky going orange behind the rigging" b="kayak.jpg" b_alt="A hand on Caroline's rail from the kayak, pink clouds and the Bay Bridge behind" caption="CampSnap. The willing to get wet one." %}
 
 Anyway, we thought we'd at least record where we are as we work out what we like. For instance, we're not sure we liked the tiller cover photos one bit. Or one of us didn't.

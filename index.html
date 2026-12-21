@@ -6,7 +6,6 @@ nav: log
 <div class="filters" role="group" aria-label="Filter the log">
   <button class="f" type="button" aria-pressed="true" data-k="all">All</button><button class="f" type="button" aria-pressed="false" data-k="fixing">Fixing</button><button class="f" type="button" aria-pressed="false" data-k="making">Making</button><button class="f" type="button" aria-pressed="false" data-k="sailing">Sailing</button>
 </div>
-<script src="/assets/filter.js" defer></script>
 <div class="list" id="list">
 {% for post in site.posts %}
   <a class="card" href="{{ post.url }}" data-k="{{ post.kind }}">
@@ -19,4 +18,4 @@ nav: log
   </a>
 {% endfor %}
 </div>
-<script src="/assets/filter.js" defer></script>
+<script src="/assets/filter.js?v={{ site.time | date: "%Y%m%d%H%M" }}" defer></script>

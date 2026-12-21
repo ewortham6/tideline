@@ -86,7 +86,7 @@ img.ph { display: block; width: 100%; height: auto; border-radius: var(--radius)
 /* Two photo sizes: the lead and pairs run the full width; a single photo matches the text. */
 figure { margin: 4rem 0 0; }
 figure.lead { margin-top: 3.5rem; }
-figure.lead img.crop { aspect-ratio: 2 / 1; object-fit: cover; }
+figure.lead img.crop { aspect-ratio: 16 / 9; object-fit: cover; }
 figure.single { max-width: var(--text); }
 figcaption { max-width: var(--text); margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.5; color: var(--quiet); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: start; }
