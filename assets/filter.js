@@ -4,7 +4,9 @@
   if (!btns.length) return;
   function show(k) {
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); });
-    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.dataset.k === k); });
+    var n = 0;
+    cards.forEach(function (c) { c.hidden = !(k === 'all' || c.dataset.k === k); if (!c.hidden) n++; });
+    var e = document.getElementById('empty'); if (e) e.hidden = n > 0;
   }
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
